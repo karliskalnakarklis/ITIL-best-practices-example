@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "versiondemo"
+dynamic = ["version"]
+description = "A tiny CLI used to demonstrate an ITIL release and CI workflow on GitHub."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Karlis Kalna Karklis" }]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+versiondemo = "versiondemo.cli:main"
+
+[tool.hatch.version]
+path = "src/versiondemo/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/versiondemo"]
